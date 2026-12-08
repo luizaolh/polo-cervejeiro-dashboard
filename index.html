@@ -3,37 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="claude:viewport-fit-sides" content="cover">
 <title>Polo Cervejeiro Instagram</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: painel para a diretoria do Polo
-   IDEA o quadro de torneiras de um bar cervejeiro: cada cervejaria uma linha, a régua de malte mostra o tamanho
-   PICTURE ranking completo em barras cor de âmbar com marcador da captura de 27/07
-   COLOUR fundo malte claro, tinta stout, âmbar lidera, verde lúpulo para ganho, vermelho para perda
-   TYPE Libre Franklin 800 + Libre Franklin
-   LAYOUT título-achado e números no topo; ranking à esquerda, crescimento à direita; depois tipo, cidade, faixas e tabela */
 :root{color-scheme:light dark;--bg:light-dark(#fbf5e8,#17100a);--panel:light-dark(#fffdf7,#21170e);--ink:light-dark(#24170c,#f3e6cf);--mute:light-dark(#6f5a43,#b9a284);--line:light-dark(#e6d7bd,#3a2a1a);--amber:light-dark(#c4730a,#f0a63a);--amberSoft:light-dark(#f3d9a8,#5a3a12);--hop:light-dark(#3f7a1f,#8fcf5f);--red:light-dark(#b3261e,#ff7a6e)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-header.band{background:var(--amber);color:#1d1207;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem)}
+header.band{background:var(--amber);color:#1d1207;padding-top:2.2rem}
 .org{font-weight:600;font-size:15px}
 h1{font-weight:800;font-size:clamp(30px,4.4vw,48px);line-height:1.06;letter-spacing:-.02em;margin:.35em 0 .3em;max-width:22ch}
-.lede{font-size:17px;max-width:62ch}
+.lede{font-size:17px;max-width:66ch}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:1px;background:#1d120733;border:1px solid #1d120733;margin-top:1.6rem}
 .kpi{background:#f6c46f;padding:14px 16px}
-.kpi b{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:800;line-height:1.1;white-space:nowrap}
+.kpi b{display:block;font-size:clamp(22px,2.4vw,30px);font-weight:800;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi span{font-size:14px}
 h2{font-weight:800;font-size:22px;line-height:1.2;letter-spacing:-.01em;margin-bottom:4px}
 .sub{color:var(--mute);font-size:14px;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.grid,.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px}
 .row{display:grid;grid-template-columns:2em minmax(7em,11em) minmax(0,1fr) auto;align-items:center;gap:8px;padding:4px 0;font-size:14px;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
@@ -58,7 +52,12 @@ h2{font-weight:800;font-size:22px;line-height:1.2;letter-spacing:-.01em;margin-b
 .hb{display:grid;grid-template-columns:minmax(6em,9em) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;padding:5px 0}
 .hb .track{height:16px;background:var(--amberSoft);border-radius:3px;overflow:hidden}
 .hb .bar{border-radius:3px}
-.hb .val small{color:var(--mute);font-weight:400}
+.dv{display:grid;grid-template-columns:minmax(6em,9em) minmax(0,1fr) minmax(0,1fr) 3.5em;gap:0;align-items:center;font-size:14px;padding:3px 0}
+.dv .l,.dv .r2{position:relative;height:12px}
+.dv .l .bar{left:auto;right:0;background:var(--red);border-radius:3px 0 0 3px}
+.dv .r2 .bar{background:var(--hop)}
+.dv .r2{border-left:1px solid var(--mute)}
+.dv .val{font-size:13px}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;font-weight:600;color:var(--mute);padding:8px 6px;border-bottom:2px solid var(--ink);white-space:nowrap;cursor:pointer;user-select:none}
@@ -74,7 +73,7 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <div class="org">Polo Cervejeiro da Grande São Paulo · Instagram das filiadas</div>
+  <div class="org">Polo Cervejeiro da Grande São Paulo · Instagram das filiadas · atualizado em 08/12/2026</div>
   <h1 id="h1">Carregando…</h1>
   <p class="lede" id="lede"></p>
   <div class="kpis" id="kpis"></div>
@@ -83,20 +82,25 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 <section class="band"><div class="wrap grid">
   <div class="panel">
     <h2>Ranking de seguidores</h2>
-    <p class="sub">45 cervejarias filiadas, captura de 07/12/2026</p>
+    <p class="sub">45 cervejarias filiadas, captura de 08/12/2026 (contagem exata de todos os perfis)</p>
     <div class="legend"><span><em></em>Seguidores hoje</span><span><em class="t"></em>Captura de 27/07/2026</span></div>
     <div id="rank"></div>
   </div>
   <div class="stack">
-    <div class="panel"><h2>Quem mais ganhou seguidores</h2><p class="sub">Ganho absoluto desde 27/07 (133 dias)</p><div id="gAbs"></div></div>
+    <div class="panel"><h2>Quem mais ganhou seguidores</h2><p class="sub">Ganho absoluto desde 27/07 (134 dias)</p><div id="gAbs"></div></div>
     <div class="panel"><h2>Quem mais cresceu em %</h2><p class="sub">Variação relativa desde 27/07</p><div id="gPct"></div></div>
-    <div class="panel"><h2>Perderam ou ficaram estáveis</h2><p class="sub">Variação até 0,5% no período</p><div id="gLow"></div></div>
+    <div class="panel"><h2>Perderam ou ficaram estáveis</h2><p class="sub">Variação até 0,5% desde 27/07</p><div id="gLow"></div></div>
   </div>
 </div></section>
 
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+  <div class="panel"><h2>Movimento das últimas 24 horas</h2><p class="sub">Variação de 07/12 para 08/12 · perfis com base exata ontem</p><div id="daily"></div><p class="note" id="dailyNote"></p></div>
+  <div class="panel"><h2>Ritmo de crescimento</h2><p class="sub">Média de novos seguidores por mês desde 27/07 — top 10</p><div id="pace"></div></div>
+</div></section>
+
 <section class="band" style="padding-top:0"><div class="wrap grid3">
-  <div class="panel"><h2>Por tipo de produção</h2><p class="sub">Seguidores somados e nº de cervejarias</p><div id="byType"></div></div>
-  <div class="panel"><h2>Por cidade</h2><p class="sub">Seguidores somados e nº de cervejarias</p><div id="byCity"></div></div>
+  <div class="panel"><h2>Por tipo de produção</h2><p class="sub">Seguidores somados, nº de cervejarias e variação desde 27/07</p><div id="byType"></div></div>
+  <div class="panel"><h2>Por cidade</h2><p class="sub">Seguidores somados, nº de cervejarias e variação desde 27/07</p><div id="byCity"></div></div>
   <div class="panel"><h2>Faixas de tamanho</h2><p class="sub">Quantas cervejarias em cada faixa de seguidores</p><div id="tiers"></div><p class="note" id="conc"></p></div>
 </div></section>
 
@@ -105,45 +109,57 @@ footer.band{border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
   <p class="sub">Clique no cabeçalho para ordenar</p>
   <div class="scroll"><table id="tbl"><thead><tr>
     <th data-k="i" class="r">#</th><th data-k="n">Cervejaria</th><th data-k="ig" class="hide">Instagram</th><th data-k="t" class="hide">Tipo</th><th data-k="c" class="hide">Cidade</th>
-    <th data-k="f" class="r">Hoje</th><th data-k="jul" class="r hide">27/07</th><th data-k="d" class="r">Δ</th><th data-k="p" class="r">Δ %</th>
+    <th data-k="f" class="r">Hoje</th><th data-k="d1" class="r">24h</th><th data-k="jul" class="r hide">27/07</th><th data-k="d" class="r">Δ desde 27/07</th><th data-k="p" class="r">Δ %</th>
   </tr></thead><tbody></tbody></table></div>
-  <p class="note">≈ Perfis acima de 10 mil seguidores cuja contagem exata não apareceu na página pública: valor arredondado pelo Instagram (ex.: 112K), com margem de ±500. A variação desses perfis é aproximada. A captura de 23/08 não é usada como base porque arredondava vários perfis grandes; a base de comparação é a última captura exata (27/07/2026).</p>
+  <p class="note">Hoje todos os 46 perfis foram lidos com contagem exata. Na captura de 07/12, Dogma, Tarantino, Trilha, Croma, ZEV e X Craft Beer apareciam só arredondados pelo Instagram (ex.: 112K) — por isso a coluna “24h” mostra “—” para eles. A base de longo prazo é a última captura exata anterior (27/07/2026).</p>
 </div></section>
 
-<footer class="band"><div class="wrap">Fonte: perfis públicos no Instagram, lidos em 07/12/2026. Lista de filiadas: planilha Filiados_atualizado. Base de comparação: captura de 27/07/2026.</div></footer>
+<footer class="band"><div class="wrap">Fonte: perfis públicos no Instagram, lidos em 08/12/2026. Lista de filiadas: planilha Filiados_atualizado. Bases de comparação: captura de 07/12/2026 (24h) e de 27/07/2026 (longo prazo).</div></footer>
 
 <script>
 {
-const ALL = [{"n": "Dogma", "ig": "@cervejariadogma", "c": "São Paulo", "t": "N/I", "f": 112000, "jul": 111026, "aug": 111000, "ap": true}, {"n": "Brass Brew", "ig": "@brassbrew", "c": "São Paulo", "t": "Cigana", "f": 95659, "jul": 93147, "aug": 94000, "ap": false}, {"n": "Tarantino", "ig": "@tarantinocervejaria", "c": "São Paulo", "t": "Fábrica própria", "f": 68000, "jul": 66950, "aug": 66000, "ap": true}, {"n": "Trilha", "ig": "@trilhacervejaria", "c": "São Paulo", "t": "Fábrica própria", "f": 60000, "jul": 58145, "aug": 57000, "ap": true}, {"n": "Croma", "ig": "@cromabeer", "c": "São Paulo", "t": "Fábrica própria", "f": 39000, "jul": 38056, "aug": 37000, "ap": true}, {"n": "Nacional", "ig": "@cervejarianacional", "c": "São Paulo", "t": "Fábrica própria", "f": 30053, "jul": 29600, "aug": 30000, "ap": false}, {"n": "Holy Water", "ig": "@cervejariaholywater", "c": "São Caetano do Sul", "t": "N/I", "f": 25847, "jul": 25545, "aug": 26000, "ap": false}, {"n": "Los Forajidos", "ig": "@losforajidosbrewing", "c": "São Paulo", "t": "Fábrica própria", "f": 23386, "jul": 19193, "aug": 18000, "ap": false}, {"n": "Juan Caloto", "ig": "@esconderijo.juancaloto", "c": "São Paulo", "t": "N/I", "f": 23233, "jul": 19126, "aug": 19100, "ap": false}, {"n": "Menze Brew", "ig": "@menzebrew", "c": "São Caetano do Sul", "t": "N/I", "f": 21298, "jul": 14881, "aug": 14900, "ap": false}, {"n": "Central", "ig": "@cervejariacentralsp", "c": "São Paulo", "t": "N/I", "f": 20215, "jul": 19130, "aug": 19000, "ap": false}, {"n": "La Caminera", "ig": "@lacamineracervejaria", "c": "São Paulo", "t": "Cigana", "f": 19403, "jul": 19390, "aug": 19000, "ap": false}, {"n": "ZEV", "ig": "@cervejariazev", "c": "Suzano", "t": "Fábrica própria", "f": 17000, "jul": 17244, "aug": 17000, "ap": true}, {"n": "Cervejaria 77", "ig": "@armazem.77", "c": "São Paulo", "t": "Fábrica própria", "f": 15155, "jul": 14819, "aug": 14000, "ap": false}, {"n": "Cybeer", "ig": "@cybeer_cervejaria", "c": "São Paulo", "t": "Fábrica própria", "f": 12590, "jul": 12274, "aug": 12300, "ap": false}, {"n": "X Craft Beer", "ig": "@xcraftbeer", "c": "São Paulo", "t": "Fábrica própria", "f": 12000, "jul": 11164, "aug": 11000, "ap": true}, {"n": "Maralto", "ig": "@cervejariamaralto", "c": "São Paulo", "t": "N/I", "f": 11796, "jul": 11710, "aug": 10000, "ap": false}, {"n": "EWAM", "ig": "@cervejaria_ewam", "c": "São Paulo", "t": "Fábrica própria", "f": 9277, "jul": 9069, "aug": 9051, "ap": false}, {"n": "BREWTO'S", "ig": "@cervejariabrewtos", "c": "Vargem Grande Paulista", "t": "Fábrica própria", "f": 8873, "jul": 6995, "aug": 7044, "ap": false}, {"n": "Sumeria", "ig": "@cervejariasumeria", "c": "Santo André", "t": "N/I", "f": 6462, "jul": 6420, "aug": 6419, "ap": false}, {"n": "MAD LIZARD", "ig": "@madlizardbrew", "c": "São Paulo", "t": "N/I", "f": 5820, "jul": 5610, "aug": 5352, "ap": false}, {"n": "Dinastia", "ig": "@cervejariadinastia", "c": "São Paulo", "t": "Cigana", "f": 5065, "jul": 5061, "aug": 4970, "ap": false}, {"n": "Langerwisch Bier", "ig": "@langerwischbier", "c": "Mairiporã", "t": "N/I", "f": 4810, "jul": 4679, "aug": 3551, "ap": false}, {"n": "Minnesota", "ig": "@cervejaria_minnesota", "c": "Santo André", "t": "Cigana", "f": 4532, "jul": 4552, "aug": 4596, "ap": false}, {"n": "Cia de Brassagem", "ig": "@ciadebrassagembrasilcervejaria", "c": "São Paulo", "t": "Cigana", "f": 4437, "jul": 4446, "aug": 4443, "ap": false}, {"n": "Tria", "ig": "@cervejariatria", "c": "São Paulo", "t": "Cigana", "f": 4328, "jul": 4339, "aug": 4367, "ap": false}, {"n": "Guaru", "ig": "@cervejariaguaru", "c": "Guarulhos", "t": "N/I", "f": 4213, "jul": 4102, "aug": 4023, "ap": false}, {"n": "GUTEMBEER", "ig": "@cervejariagutembeer", "c": "São Paulo", "t": "Fábrica própria", "f": 4107, "jul": 4005, "aug": 4015, "ap": false}, {"n": "Arkangel", "ig": "@arkangelbeer", "c": "Arujá", "t": "Cigana", "f": 4058, "jul": 3617, "aug": 3654, "ap": false}, {"n": "Cervejaria Palácio", "ig": "@cervejariapalacio", "c": "Mauá", "t": "Fábrica própria", "f": 3824, "jul": 3842, "aug": 3837, "ap": false}, {"n": "East Zone", "ig": "@eastzonebeer", "c": "São Paulo", "t": "Cigana", "f": 3626, "jul": 3592, "aug": 3548, "ap": false}, {"n": "DosMoret", "ig": "@cervejariadosmoret", "c": "São Bernardo do Campo", "t": "Fábrica própria", "f": 3247, "jul": 2990, "aug": 2994, "ap": false}, {"n": "LAB.", "ig": "@lab.cervejaria", "c": "Guarulhos", "t": "Cigana", "f": 3092, "jul": 2857, "aug": 2861, "ap": false}, {"n": "Polo SP", "ig": "@polocervejeirosp", "c": "São Paulo", "t": "Organização", "f": 3052, "jul": 1368, "aug": 1645, "ap": false}, {"n": "Alvorada Cervejaria", "ig": "@alvoradacervejaria_oficial", "c": "São Paulo", "t": "Brewpub", "f": 3033, "jul": 3009, "aug": 3007, "ap": false}, {"n": "Drøm", "ig": "@dromcerveja", "c": "São Paulo", "t": "Brewpub", "f": 2991, "jul": 1996, "aug": 2075, "ap": false}, {"n": "Smokedbrew", "ig": "@smokedbrew", "c": "São Paulo", "t": "Fábrica própria", "f": 2949, "jul": 2886, "aug": 2895, "ap": false}, {"n": "Incomum", "ig": "@incomumcervejaria", "c": "São Paulo", "t": "N/I", "f": 2808, "jul": 2728, "aug": 2728, "ap": false}, {"n": "Triângulo Bermudas", "ig": "@trimudas", "c": "Santo André", "t": "Fábrica própria", "f": 2801, "jul": 2626, "aug": 2584, "ap": false}, {"n": "Camilos", "ig": "@cervejariacamilos", "c": "São Paulo", "t": "N/I", "f": 2494, "jul": 2453, "aug": 2176, "ap": false}, {"n": "Peregrinos", "ig": "@cervejariaperegrinos", "c": "São Paulo", "t": "Cigana", "f": 2329, "jul": 2146, "aug": 2161, "ap": false}, {"n": "Brework", "ig": "@breworksp", "c": "São Paulo", "t": "Fábrica própria", "f": 2290, "jul": 2236, "aug": 2247, "ap": false}, {"n": "Sóbrejja!", "ig": "@cervejariasobrejja", "c": "São Paulo", "t": "Fábrica própria", "f": 2242, "jul": 2228, "aug": 2225, "ap": false}, {"n": "Destiny", "ig": "@destinybrewingco", "c": "São Paulo", "t": "Fábrica própria", "f": 1725, "jul": 1639, "aug": 1638, "ap": false}, {"n": "Costa Leste", "ig": "@costalestecervejaria", "c": "São Paulo", "t": "Fábrica própria", "f": 1636, "jul": 1645, "aug": 1644, "ap": false}, {"n": "Filosofia", "ig": "@cervejariafilosofia", "c": "Santo André", "t": "N/I", "f": 1047, "jul": 981, "aug": 993, "ap": false}];
+const ALL = [{"n": "Dogma", "ig": "@cervejariadogma", "c": "São Paulo", "t": "N/I", "f": 111823, "y": 112000, "yap": true, "jul": 111026, "aug": 111000, "ap": false}, {"n": "Brass Brew", "ig": "@brassbrew", "c": "São Paulo", "t": "Cigana", "f": 95672, "y": 95659, "yap": false, "jul": 93147, "aug": 94000, "ap": false}, {"n": "Tarantino", "ig": "@tarantinocervejaria", "c": "São Paulo", "t": "Fábrica própria", "f": 68076, "y": 68000, "yap": true, "jul": 66950, "aug": 66000, "ap": false}, {"n": "Trilha", "ig": "@trilhacervejaria", "c": "São Paulo", "t": "Fábrica própria", "f": 59726, "y": 60000, "yap": true, "jul": 58145, "aug": 57000, "ap": false}, {"n": "Croma", "ig": "@cromabeer", "c": "São Paulo", "t": "Fábrica própria", "f": 38880, "y": 39000, "yap": true, "jul": 38056, "aug": 37000, "ap": false}, {"n": "Nacional", "ig": "@cervejarianacional", "c": "São Paulo", "t": "Fábrica própria", "f": 30052, "y": 30053, "yap": false, "jul": 29600, "aug": 30000, "ap": false}, {"n": "Holy Water", "ig": "@cervejariaholywater", "c": "São Caetano do Sul", "t": "N/I", "f": 25852, "y": 25847, "yap": false, "jul": 25545, "aug": 26000, "ap": false}, {"n": "Los Forajidos", "ig": "@losforajidosbrewing", "c": "São Paulo", "t": "Fábrica própria", "f": 23390, "y": 23386, "yap": false, "jul": 19193, "aug": 18000, "ap": false}, {"n": "Juan Caloto", "ig": "@esconderijo.juancaloto", "c": "São Paulo", "t": "N/I", "f": 23231, "y": 23233, "yap": false, "jul": 19126, "aug": 19100, "ap": false}, {"n": "Menze Brew", "ig": "@menzebrew", "c": "São Caetano do Sul", "t": "N/I", "f": 21295, "y": 21298, "yap": false, "jul": 14881, "aug": 14900, "ap": false}, {"n": "Central", "ig": "@cervejariacentralsp", "c": "São Paulo", "t": "N/I", "f": 20211, "y": 20215, "yap": false, "jul": 19130, "aug": 19000, "ap": false}, {"n": "La Caminera", "ig": "@lacamineracervejaria", "c": "São Paulo", "t": "Cigana", "f": 19401, "y": 19403, "yap": false, "jul": 19390, "aug": 19000, "ap": false}, {"n": "ZEV", "ig": "@cervejariazev", "c": "Suzano", "t": "Fábrica própria", "f": 17417, "y": 17000, "yap": true, "jul": 17244, "aug": 17000, "ap": false}, {"n": "Cervejaria 77", "ig": "@armazem.77", "c": "São Paulo", "t": "Fábrica própria", "f": 15156, "y": 15155, "yap": false, "jul": 14819, "aug": 14000, "ap": false}, {"n": "Cybeer", "ig": "@cybeer_cervejaria", "c": "São Paulo", "t": "Fábrica própria", "f": 12590, "y": 12590, "yap": false, "jul": 12274, "aug": 12300, "ap": false}, {"n": "X Craft Beer", "ig": "@xcraftbeer", "c": "São Paulo", "t": "Fábrica própria", "f": 11730, "y": 12000, "yap": true, "jul": 11164, "aug": 11000, "ap": false}, {"n": "Maralto", "ig": "@cervejariamaralto", "c": "São Paulo", "t": "N/I", "f": 11797, "y": 11796, "yap": false, "jul": 11710, "aug": 10000, "ap": false}, {"n": "EWAM", "ig": "@cervejaria_ewam", "c": "São Paulo", "t": "Fábrica própria", "f": 9274, "y": 9277, "yap": false, "jul": 9069, "aug": 9051, "ap": false}, {"n": "BREWTO'S", "ig": "@cervejariabrewtos", "c": "Vargem Grande Paulista", "t": "Fábrica própria", "f": 8872, "y": 8873, "yap": false, "jul": 6995, "aug": 7044, "ap": false}, {"n": "Sumeria", "ig": "@cervejariasumeria", "c": "Santo André", "t": "N/I", "f": 6461, "y": 6462, "yap": false, "jul": 6420, "aug": 6419, "ap": false}, {"n": "MAD LIZARD", "ig": "@madlizardbrew", "c": "São Paulo", "t": "N/I", "f": 5820, "y": 5820, "yap": false, "jul": 5610, "aug": 5352, "ap": false}, {"n": "Dinastia", "ig": "@cervejariadinastia", "c": "São Paulo", "t": "Cigana", "f": 5065, "y": 5065, "yap": false, "jul": 5061, "aug": 4970, "ap": false}, {"n": "Langerwisch Bier", "ig": "@langerwischbier", "c": "Mairiporã", "t": "N/I", "f": 4810, "y": 4810, "yap": false, "jul": 4679, "aug": 3551, "ap": false}, {"n": "Minnesota", "ig": "@cervejaria_minnesota", "c": "Santo André", "t": "Cigana", "f": 4531, "y": 4532, "yap": false, "jul": 4552, "aug": 4596, "ap": false}, {"n": "Cia de Brassagem", "ig": "@ciadebrassagembrasilcervejaria", "c": "São Paulo", "t": "Cigana", "f": 4434, "y": 4437, "yap": false, "jul": 4446, "aug": 4443, "ap": false}, {"n": "Tria", "ig": "@cervejariatria", "c": "São Paulo", "t": "Cigana", "f": 4330, "y": 4328, "yap": false, "jul": 4339, "aug": 4367, "ap": false}, {"n": "Guaru", "ig": "@cervejariaguaru", "c": "Guarulhos", "t": "N/I", "f": 4211, "y": 4213, "yap": false, "jul": 4102, "aug": 4023, "ap": false}, {"n": "GUTEMBEER", "ig": "@cervejariagutembeer", "c": "São Paulo", "t": "Fábrica própria", "f": 4106, "y": 4107, "yap": false, "jul": 4005, "aug": 4015, "ap": false}, {"n": "Arkangel", "ig": "@arkangelbeer", "c": "Arujá", "t": "Cigana", "f": 4058, "y": 4058, "yap": false, "jul": 3617, "aug": 3654, "ap": false}, {"n": "Cervejaria Palácio", "ig": "@cervejariapalacio", "c": "Mauá", "t": "Fábrica própria", "f": 3824, "y": 3824, "yap": false, "jul": 3842, "aug": 3837, "ap": false}, {"n": "East Zone", "ig": "@eastzonebeer", "c": "São Paulo", "t": "Cigana", "f": 3629, "y": 3626, "yap": false, "jul": 3592, "aug": 3548, "ap": false}, {"n": "DosMoret", "ig": "@cervejariadosmoret", "c": "São Bernardo do Campo", "t": "Fábrica própria", "f": 3248, "y": 3247, "yap": false, "jul": 2990, "aug": 2994, "ap": false}, {"n": "LAB.", "ig": "@lab.cervejaria", "c": "Guarulhos", "t": "Cigana", "f": 3098, "y": 3092, "yap": false, "jul": 2857, "aug": 2861, "ap": false}, {"n": "Polo SP", "ig": "@polocervejeirosp", "c": "São Paulo", "t": "Organização", "f": 3052, "y": 3052, "yap": false, "jul": 1368, "aug": 1645, "ap": false}, {"n": "Alvorada Cervejaria", "ig": "@alvoradacervejaria_oficial", "c": "São Paulo", "t": "Brewpub", "f": 3032, "y": 3033, "yap": false, "jul": 3009, "aug": 3007, "ap": false}, {"n": "Drøm", "ig": "@dromcerveja", "c": "São Paulo", "t": "Brewpub", "f": 2994, "y": 2991, "yap": false, "jul": 1996, "aug": 2075, "ap": false}, {"n": "Smokedbrew", "ig": "@smokedbrew", "c": "São Paulo", "t": "Fábrica própria", "f": 2947, "y": 2949, "yap": false, "jul": 2886, "aug": 2895, "ap": false}, {"n": "Incomum", "ig": "@incomumcervejaria", "c": "São Paulo", "t": "N/I", "f": 2807, "y": 2808, "yap": false, "jul": 2728, "aug": 2728, "ap": false}, {"n": "Triângulo Bermudas", "ig": "@trimudas", "c": "Santo André", "t": "Fábrica própria", "f": 2800, "y": 2801, "yap": false, "jul": 2626, "aug": 2584, "ap": false}, {"n": "Camilos", "ig": "@cervejariacamilos", "c": "São Paulo", "t": "N/I", "f": 2493, "y": 2494, "yap": false, "jul": 2453, "aug": 2176, "ap": false}, {"n": "Peregrinos", "ig": "@cervejariaperegrinos", "c": "São Paulo", "t": "Cigana", "f": 2335, "y": 2329, "yap": false, "jul": 2146, "aug": 2161, "ap": false}, {"n": "Brework", "ig": "@breworksp", "c": "São Paulo", "t": "Fábrica própria", "f": 2290, "y": 2290, "yap": false, "jul": 2236, "aug": 2247, "ap": false}, {"n": "Sóbrejja!", "ig": "@cervejariasobrejja", "c": "São Paulo", "t": "Fábrica própria", "f": 2240, "y": 2242, "yap": false, "jul": 2228, "aug": 2225, "ap": false}, {"n": "Destiny", "ig": "@destinybrewingco", "c": "São Paulo", "t": "Fábrica própria", "f": 1725, "y": 1725, "yap": false, "jul": 1639, "aug": 1638, "ap": false}, {"n": "Costa Leste", "ig": "@costalestecervejaria", "c": "São Paulo", "t": "Fábrica própria", "f": 1637, "y": 1636, "yap": false, "jul": 1645, "aug": 1644, "ap": false}, {"n": "Filosofia", "ig": "@cervejariafilosofia", "c": "Santo André", "t": "N/I", "f": 1047, "y": 1047, "yap": false, "jul": 981, "aug": 993, "ap": false}];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nf = n => n.toLocaleString('pt-BR');
 const k = n => n >= 1000 ? (n/1000).toLocaleString('pt-BR',{maximumFractionDigits:1}) + ' mil' : nf(n);
 const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '') + nf(Math.abs(n));
 const pc = p => (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}) + '%';
 const cls = n => n > 0 ? 'pos' : n < 0 ? 'neg' : 'zero';
+const DAYS = 134;
 const polo = ALL.find(d => d.t === 'Organização');
-const D = ALL.filter(d => d.t !== 'Organização').map(d => ({...d, d: d.f - d.jul, p: (d.f - d.jul) / d.jul * 100}));
+const D = ALL.filter(d => d.t !== 'Organização').map(d => ({...d, d: d.f - d.jul, p: (d.f - d.jul) / d.jul * 100, d1: d.yap ? null : d.f - d.y, m: (d.f - d.jul) / DAYS * 30}));
 D.sort((a,b) => b.f - a.f); D.forEach((d,i) => d.i = i + 1);
 const tot = D.reduce((s,d) => s + d.f, 0), totJ = D.reduce((s,d) => s + d.jul, 0), dT = tot - totJ, pT = dT / totJ * 100;
-const ap = d => d.ap ? '≈' : '';
 const mine = d => d.ig === '@arkangelbeer' ? ' mine' : '';
+const exact = D.filter(d => d.d1 !== null);
+const d1T = exact.reduce((s,d) => s + d.d1, 0);
 
 document.getElementById('h1').textContent = `Filiadas somam ${k(tot)} seguidores, ${pc(pT)} desde julho`;
 const grew = D.filter(d => d.d > 0).length;
 const topAbs = [...D].sort((a,b) => b.d - a.d)[0];
 const topPct = [...D].sort((a,b) => b.p - a.p)[0];
-document.getElementById('lede').textContent = `${grew} das ${D.length} cervejarias ganharam seguidores desde 27/07. ${topAbs.n} liderou o ganho absoluto (${sg(topAbs.d)}) e ${topPct.n} o crescimento relativo (${pc(topPct.p)}). O perfil do próprio Polo passou de ${nf(polo.jul)} para ${nf(polo.f)}.`;
-const kp = [[nf(tot), 'seguidores somados'], [sg(dT), 'desde 27/07 (' + pc(pT) + ')'], [D[0].n, ap(D[0]) + k(D[0].f) + ' · maior perfil'], [topPct.n, pc(topPct.p) + ' · maior crescimento'], [nf(polo.f), '@polocervejeirosp · ' + pc((polo.f - polo.jul) / polo.jul * 100)]];
+document.getElementById('lede').textContent = `${grew} das ${D.length} cervejarias ganharam seguidores desde 27/07. ${topAbs.n} liderou o ganho absoluto (${sg(topAbs.d)}) e ${topPct.n} o crescimento relativo (${pc(topPct.p)}). O perfil do próprio Polo passou de ${nf(polo.jul)} para ${nf(polo.f)}. Nas últimas 24h o movimento foi pequeno: ${sg(d1T)} somando os ${exact.length} perfis comparáveis.`;
+const kp = [[nf(tot), 'seguidores somados'], [sg(dT), 'desde 27/07 (' + pc(pT) + ')'], [sg(d1T), 'nas últimas 24h (' + exact.length + ' perfis)'], [D[0].n, k(D[0].f) + ' · maior perfil'], [topPct.n, pc(topPct.p) + ' · maior crescimento'], [nf(polo.f), '@polocervejeirosp · ' + pc((polo.f - polo.jul) / polo.jul * 100)]];
 document.getElementById('kpis').innerHTML = kp.map(([b,s]) => `<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
 
 const max = D[0].f;
-document.getElementById('rank').innerHTML = D.map(d => `<div class="row${mine(d)}"><span class="rk">${d.i}</span><span class="nm">${esc(d.n)}<small>${esc(d.ig)}</small></span><span class="track"><span class="bar" style="width:${(d.f/max*100).toFixed(2)}%"></span><span class="tick" style="left:${(d.jul/max*100).toFixed(2)}%"></span></span><span class="val">${ap(d)}${k(d.f)}<i class="${cls(d.d)}">${ap(d)}${sg(d.d)}</i></span></div>`).join('');
+document.getElementById('rank').innerHTML = D.map(d => `<div class="row${mine(d)}"><span class="rk">${d.i}</span><span class="nm">${esc(d.n)}<small>${esc(d.ig)}</small></span><span class="track"><span class="bar" style="width:${(d.f/max*100).toFixed(2)}%"></span><span class="tick" style="left:${(d.jul/max*100).toFixed(2)}%"></span></span><span class="val">${k(d.f)}<i class="${cls(d.d)}">${sg(d.d)}</i></span></div>`).join('');
 
-const glist = (arr, main) => arr.map((d,i) => `<div class="g${mine(d)}"><span class="rk">${i+1}</span><span class="nm">${esc(d.n)}<small>${esc(d.ig)} · ${nf(d.jul)} → ${ap(d)}${nf(d.f)}</small></span><span class="big ${cls(d.d)}">${main(d)}</span></div>`).join('');
-document.getElementById('gAbs').innerHTML = glist([...D].sort((a,b) => b.d - a.d).slice(0,10), d => `${ap(d)}${sg(d.d)}<small>${pc(d.p)}</small>`);
-document.getElementById('gPct').innerHTML = glist([...D].sort((a,b) => b.p - a.p).slice(0,10), d => `${pc(d.p)}<small>${ap(d)}${sg(d.d)}</small>`);
+const glist = (arr, main) => arr.map((d,i) => `<div class="g${mine(d)}"><span class="rk">${i+1}</span><span class="nm">${esc(d.n)}<small>${esc(d.ig)} · ${nf(d.jul)} → ${nf(d.f)}</small></span><span class="big ${cls(d.d)}">${main(d)}</span></div>`).join('');
+document.getElementById('gAbs').innerHTML = glist([...D].sort((a,b) => b.d - a.d).slice(0,10), d => `${sg(d.d)}<small>${pc(d.p)}</small>`);
+document.getElementById('gPct').innerHTML = glist([...D].sort((a,b) => b.p - a.p).slice(0,10), d => `${pc(d.p)}<small>${sg(d.d)}</small>`);
 const low = D.filter(d => d.p <= 0.5).sort((a,b) => a.p - b.p);
-document.getElementById('gLow').innerHTML = low.length ? glist(low, d => `${pc(d.p)}<small>${ap(d)}${sg(d.d)}</small>`) : '<p class="sub">Nenhuma.</p>';
+document.getElementById('gLow').innerHTML = low.length ? glist(low, d => `${pc(d.p)}<small>${sg(d.d)}</small>`) : '<p class="sub">Nenhuma.</p>';
+
+const mov = exact.filter(d => d.d1 !== 0).sort((a,b) => b.d1 - a.d1);
+const mx1 = Math.max(1, ...mov.map(d => Math.abs(d.d1)));
+document.getElementById('daily').innerHTML = mov.map(d => `<div class="dv${mine(d)}"><span class="nm">${esc(d.n)}</span><span class="l">${d.d1<0?`<span class="bar" style="width:${(-d.d1/mx1*100).toFixed(1)}%"></span>`:''}</span><span class="r2">${d.d1>0?`<span class="bar" style="width:${(d.d1/mx1*100).toFixed(1)}%"></span>`:''}</span><span class="val ${cls(d.d1)}">${sg(d.d1)}</span></div>`).join('');
+const up = exact.filter(d => d.d1 > 0).length, dn = exact.filter(d => d.d1 < 0).length, eq = exact.length - up - dn;
+document.getElementById('dailyNote').textContent = `${up} subiram, ${dn} caíram e ${eq} ficaram iguais. Oscilações de poucos seguidores por dia são normais (contas que entram e saem).`;
+
+const pace = [...D].sort((a,b) => b.m - a.m).slice(0,10);
+const pm = pace[0].m;
+document.getElementById('pace').innerHTML = pace.map(d => `<div class="hb${mine(d)}"><span class="nm">${esc(d.n)}<small>${pc(d.p)} no período</small></span><span class="track"><span class="bar" style="width:${(d.m/pm*100).toFixed(1)}%"></span></span><span class="val">${sg(Math.round(d.m))}<small>/mês</small></span></div>`).join('');
 
 const group = key => { const m = {}; D.forEach(d => { const g = m[d[key]] ||= {n:0,f:0,j:0}; g.n++; g.f += d.f; g.j += d.jul; }); return Object.entries(m).sort((a,b) => b[1].f - a[1].f); };
 const hbars = (rows, lab) => { const mx = Math.max(...rows.map(r => r[1].f)); return rows.map(([name,g]) => `<div class="hb"><span class="nm">${esc(lab(name))}<small>${g.n} cervejaria${g.n>1?'s':''} · ${pc((g.f-g.j)/g.j*100)}</small></span><span class="track"><span class="bar" style="width:${(g.f/mx*100).toFixed(1)}%"></span></span><span class="val">${k(g.f)}</span></div>`).join(''); };
@@ -159,9 +175,10 @@ document.getElementById('conc').textContent = `As 5 maiores concentram ${pc(top5
 
 const tb = document.querySelector('#tbl tbody');
 let sk = 'i', asc = true;
+const val = (d, key) => d[key] === null ? -Infinity : d[key];
 const draw = () => {
-  const rows = [...D].sort((a,b) => { const x = a[sk], y = b[sk]; const r = typeof x === 'string' ? x.localeCompare(y,'pt-BR') : x - y; return asc ? r : -r; });
-  tb.innerHTML = rows.map(d => `<tr><td class="r">${d.i}</td><td>${esc(d.n)}</td><td class="hide">${esc(d.ig)}</td><td class="hide">${esc(d.t === 'N/I' ? 'Não informado' : d.t)}</td><td class="hide">${esc(d.c)}</td><td class="r">${ap(d)}${nf(d.f)}</td><td class="r hide">${nf(d.jul)}</td><td class="r ${cls(d.d)}">${ap(d)}${sg(d.d)}</td><td class="r ${cls(d.d)}">${pc(d.p)}</td></tr>`).join('');
+  const rows = [...D].sort((a,b) => { const x = val(a,sk), y = val(b,sk); const r = typeof x === 'string' ? x.localeCompare(y,'pt-BR') : x - y; return asc ? r : -r; });
+  tb.innerHTML = rows.map(d => `<tr><td class="r">${d.i}</td><td>${esc(d.n)}</td><td class="hide">${esc(d.ig)}</td><td class="hide">${esc(d.t === 'N/I' ? 'Não informado' : d.t)}</td><td class="hide">${esc(d.c)}</td><td class="r">${nf(d.f)}</td><td class="r ${d.d1===null?'zero':cls(d.d1)}">${d.d1===null?'—':sg(d.d1)}</td><td class="r hide">${nf(d.jul)}</td><td class="r ${cls(d.d)}">${sg(d.d)}</td><td class="r ${cls(d.d)}">${pc(d.p)}</td></tr>`).join('');
   document.querySelectorAll('#tbl th').forEach(th => th.dataset.k === sk ? th.setAttribute('aria-sort', asc ? 'ascending' : 'descending') : th.removeAttribute('aria-sort'));
 };
 document.querySelectorAll('#tbl th').forEach(th => th.addEventListener('click', () => { const key = th.dataset.k; if (sk === key) asc = !asc; else { sk = key; asc = ['i','n','ig','t','c'].includes(key); } draw(); }));
